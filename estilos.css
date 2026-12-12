@@ -1,0 +1,319 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #90e0ef 100%);
+      font-family: 'Quicksand', sans-serif;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor con proporción de tarjeta de invitación (9:16 / móvil) */
+    .invitation-card {
+      position: relative;
+      width: 100%;
+      max-width: /*920px*/420px;
+      aspect-ratio: 9 / 16;
+      min-height: 680px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 48, 73, 0.45);
+      background-color: #023e8a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Imagen de fondo */
+    .bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      z-index: 1;
+    }
+
+    /* Degradados sutiles arriba y abajo para legibilidad sin tapar a los personajes */
+    .overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 35, 65, 0.58) 0%,
+        rgba(0, 35, 65, 0.0) 15%,
+        rgba(0, 35, 65, 0.0) 72%,
+        rgba(0, 22, 42, 0.78) 88%,
+        rgba(0, 15, 30, 0.92) 100%
+      );
+      z-index: 2;
+    }
+
+    /* Encabezado superior */
+    .card-header {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 14px 16px 6px;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(-15px);
+      animation: fadeSlideDown 0.8s ease forwards 2.2s;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffe66d;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .title span {
+      color: #ffbe0b;
+    }
+
+    /* Pie de tarjeta con detalles y botones */
+    .card-footer {
+      position: relative;
+      z-index: 3;
+      padding: 10px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 0.8s ease forwards 2.4s;
+    }
+
+    .location-line {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #e0fbfc;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .location-line strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+   /* .location-box {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+*/
+    .location-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #90e0ef;
+    }
+
+    .location-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: #fff;
+      margin: 2px 0 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-maps {
+      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(251, 86, 7, 0.45);
+      font-size: 0.98rem;
+      padding: 10px 16px;
+    }
+
+    /*.btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      padding: 14px 20px;
+      font-size: 1.1rem;
+    }*/
+
+    .btn-whatsapp-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.1;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(18, 140, 126, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-whatsapp-side:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp-side:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================
+       ANIMACIÓN DE LA OLA AL CARGAR LA PÁGINA
+       ========================================== */
+    .wave-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ocean-fill {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 130%;
+      background: linear-gradient(180deg, #48cae4 0%, #0096c7 45%, #023e8a 100%);
+      animation: waveWashAcross 3.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    .wave-crest {
+      position: absolute;
+      top: -110px;
+      left: 0;
+      width: 200%;
+      height: 120px;
+      animation: waveRipple 1.6s linear infinite;
+    }
+
+    .wave-crest-back {
+      position: absolute;
+      top: -125px;
+      left: 0;
+      width: 200%;
+      height: 130px;
+      opacity: 0.55;
+      animation: waveRippleReverse 2.2s linear infinite;
+    }
+
+    .wave-bottom-crest {
+      position: absolute;
+      bottom: -110px;
+      left: 0;
+      width: 200%;
+      height: 120px;
+      transform: rotate(180deg);
+      animation: waveRipple 1.6s linear infinite;
+    }
+
+    /* Mapa a la izquierda y botón de confirmar a la derecha */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 8px;
+      align-items: stretch;
+      height: 96px;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 100%; /* Ajustá este alto a tu gusto (ej. 130px - 180px) */
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* La ola sube cubriendo toda la pantalla y luego pasa hacia arriba revelando la tarjeta */
+    @keyframes waveWashAcross {
+      0% {
+        transform: translateY(105%);
+      }
+      40% {
+        transform: translateY(0%);
+      }
+      55% {
+        transform: translateY(0%);
+      }
+      100% {
+        transform: translateY(-125%);
+      }
+    }
+
+    @keyframes waveRipple {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes waveRippleReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes fadeSlideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
